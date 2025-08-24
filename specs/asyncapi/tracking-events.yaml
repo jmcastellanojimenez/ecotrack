@@ -1,0 +1,26 @@
+asyncapi: 2.6.0
+info:
+  title: EcoTrack Tracking Events
+  version: 0.1.0
+channels:
+  activity.created:
+    description: Emitted when a new activity is ingested
+    publish:
+      message:
+        name: ActivityCreated
+        payload:
+          type: object
+          properties:
+            id: { type: string }
+            type: { type: string }
+            amount: { type: number }
+  report.ready:
+    description: Emitted when analytics report is generated
+    subscribe:
+      message:
+        name: ReportReady
+        payload:
+          type: object
+          properties:
+            reportId: { type: string }
+            url: { type: string }

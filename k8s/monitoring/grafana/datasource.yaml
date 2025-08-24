@@ -1,0 +1,24 @@
+apiVersion: 1
+kind: ConfigMap
+metadata:
+  name: grafana-datasources
+  namespace: ecotrack
+  labels:
+    grafana_datasource: "1"
+data:
+  datasources.yaml: |
+    apiVersion: 1
+    datasources:
+    - name: Prometheus
+      type: prometheus
+      url: http://prometheus-operated.ecotrack.svc.cluster.local:9090
+      access: proxy
+      isDefault: true
+    - name: Loki
+      type: loki
+      url: http://loki.ecotrack.svc.cluster.local:3100
+      access: proxy
+    - name: Tempo
+      type: tempo
+      url: http://tempo.ecotrack.svc.cluster.local:3100
+      access: proxy

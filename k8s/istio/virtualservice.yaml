@@ -1,0 +1,27 @@
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: ecotrack-routes
+  namespace: ecotrack
+spec:
+  hosts:
+  - ecotrack.local
+  gateways:
+  - ecotrack-gateway
+  http:
+  - match:
+    - uri:
+        prefix: /api/v1/users
+    route:
+    - destination:
+        host: user-service.ecotrack.svc.cluster.local
+        port:
+          number: 8081
+  - match:
+    - uri:
+        prefix: /api/v1/activities
+    route:
+    - destination:
+        host: tracking-service.ecotrack.svc.cluster.local
+        port:
+          number: 8082

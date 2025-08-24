@@ -1,0 +1,21 @@
+apiVersion: getambassador.io/v3alpha1
+kind: Mapping
+metadata:
+  name: user-service-mapping
+  namespace: ecotrack
+spec:
+  hostname: ecotrack.local
+  prefix: /api/v1/users/
+  service: user-service:8081
+  timeout_ms: 30000
+---
+apiVersion: getambassador.io/v3alpha1
+kind: Mapping
+metadata:
+  name: tracking-service-mapping
+  namespace: ecotrack
+spec:
+  hostname: ecotrack.local
+  prefix: /api/v1/activities/
+  service: tracking-service:8082
+  timeout_ms: 30000

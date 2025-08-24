@@ -1,0 +1,22 @@
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  name: external-api-keys
+  namespace: ecotrack
+spec:
+  refreshInterval: 1h
+  secretStoreRef:
+    name: openbao-backend
+    kind: ClusterSecretStore
+  target:
+    name: external-api-keys
+    creationPolicy: Owner
+  data:
+  - secretKey: maps_api_key
+    remoteRef:
+      key: ecotrack/apis
+      property: maps
+  - secretKey: email_api_key
+    remoteRef:
+      key: ecotrack/apis
+      property: email

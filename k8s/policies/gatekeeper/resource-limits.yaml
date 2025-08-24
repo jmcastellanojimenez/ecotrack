@@ -1,0 +1,19 @@
+apiVersion: constraints.gatekeeper.sh/v1beta1
+kind: K8sContainerLimits
+metadata:
+  name: container-must-have-limits
+  namespace: ecotrack
+spec:
+  match:
+    kinds:
+    - apiGroups: [""]
+      kinds: ["Pod"]
+    - apiGroups: ["apps"]
+      kinds: ["Deployment"]
+  parameters:
+    cpu:
+      max: "1"
+      min: "100m"
+    memory:
+      max: "512Mi"
+      min: "64Mi"

@@ -1,0 +1,22 @@
+apiVersion: getambassador.io/v3alpha1
+kind: RateLimitService
+metadata:
+  name: ratelimit
+  namespace: ecotrack
+spec:
+  service: "ratelimit.default:8080"
+  timeout_ms: 2000
+---
+apiVersion: getambassador.io/v3alpha1
+kind: RateLimit
+metadata:
+  name: user-api-ratelimit
+  namespace: ecotrack
+spec:
+  domain: ambassador
+  limits:
+  - pattern:
+    - http_request_method: GET
+      http_request_path: /api/v1/users/
+    rate: 10
+    unit: minute

@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: falco-extra-rules-ecotrack
+  namespace: falco
+  labels:
+    app.kubernetes.io/name: falco
+
+data:
+  extra_rules.yaml: |
+    - rule: Write Below Root
+      desc: Detect any writes below root
+      condition: evt.type in (open,openat,creat) and fd.directory = true and fd.name = "/"
+      output: File write under root (user=%user.name file=%fd.name)
+      priority: WARNING

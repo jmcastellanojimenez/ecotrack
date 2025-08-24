@@ -1,0 +1,21 @@
+openapi: 3.0.3
+info:
+  title: EcoTrack Notification Service
+  version: 0.1.0
+paths:
+  /api/v1/notifications/ping:
+    get:
+      summary: Ping
+      responses:
+        '200': { description: OK }
+  /api/v1/notifications:
+    post:
+      summary: Send notification
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200': { description: OK }

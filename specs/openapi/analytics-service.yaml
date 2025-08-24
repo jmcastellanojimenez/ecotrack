@@ -1,0 +1,21 @@
+openapi: 3.0.3
+info:
+  title: EcoTrack Analytics Service
+  version: 0.1.0
+paths:
+  /api/v1/analytics/ping:
+    get:
+      summary: Ping
+      responses:
+        '200': { description: OK }
+  /api/v1/analytics/report:
+    post:
+      summary: Generate report
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200': { description: OK }

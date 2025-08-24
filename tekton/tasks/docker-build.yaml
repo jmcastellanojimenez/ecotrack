@@ -1,0 +1,20 @@
+apiVersion: tekton.dev/v1beta1
+kind: Task
+metadata:
+  name: docker-build
+  namespace: ecotrack
+spec:
+  params:
+  - name: IMAGE
+    type: string
+  - name: CONTEXT
+    type: string
+  steps:
+  - name: build-and-push
+    image: gcr.io/kaniko-project/executor:latest
+    args:
+    - --destination=$(params.IMAGE)
+    - --context=$(params.CONTEXT)
+    - --dockerfile=$(params.CONTEXT)/Dockerfile
+    - --insecure
+    - --skip-tls-verify

@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: falco-rules-ecotrack
+  namespace: falco
+  labels:
+    app.kubernetes.io/name: falco
+
+data:
+  falco_rules.yaml: |
+    - rule: Detect Terminal Shell In Container
+      desc: Detect terminal shells running in a container
+      condition: evt.type = execve and container and proc.name in (bash, sh, zsh)
+      output: Terminal shell in container (user=%user.name container=%container.name)
+      priority: WARNING

@@ -1,0 +1,21 @@
+openapi: 3.0.3
+info:
+  title: EcoTrack Tracking Service
+  version: 0.1.0
+paths:
+  /api/v1/activities/ping:
+    get:
+      summary: Ping
+      responses:
+        '200': { description: OK }
+  /api/v1/activities:
+    post:
+      summary: Ingest activity
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '202': { description: Accepted }
