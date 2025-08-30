@@ -31,9 +31,9 @@ sequenceDiagram
     U->>LB: HTTPS POST /api/v1/users/register {email, name}
     LB->>API: HTTPS /api/v1/users/register
     API->>US: HTTP/1.1 JSON /api/v1/users/register
-    US-->>API: 201 Created {userId}
-    API-->>LB: 201 Created {userId}
-    LB-->>U: 201 Created {userId}
+    US-->>API: 200 OK {userId}
+    API-->>LB: 200 OK {userId}
+    LB-->>U: 200 OK {userId}
 
     Note over U: User logs an activity (e.g., run 5km)
 
@@ -41,9 +41,9 @@ sequenceDiagram
     LB->>API: HTTPS /api/v1/activities
     API->>TS: HTTP/1.1 JSON /api/v1/activities
     TS->>TS: Persist Activity (PostgreSQL)
-    TS-->>API: 202 Accepted
-    API-->>LB: 202 Accepted
-    LB-->>U: 202 Accepted
+    TS-->>API: 200 OK
+    API-->>LB: 200 OK
+    LB-->>U: 200 OK
 
     TS-->>K: async Publish event user.activity.created {userId, activityId, ...}
     K-->>NS: async Consume event user.activity.created

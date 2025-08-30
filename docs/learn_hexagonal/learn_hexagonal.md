@@ -68,6 +68,8 @@ public class User {
 }
 ```
 
+Note: Domain behaviors are included in entities where appropriate to avoid anemic models. For example, User includes isActive() and updateProfile(name,email) with basic validation; Activity includes calculateCarbonImpact() and isHighEmission().
+
 Outbound adapter (JPA repository):
 ```java
 // services/user-service/src/main/java/com/lite/ecotrack/user/repo/UserRepository.java
@@ -112,6 +114,8 @@ public class UserController {
     // ...other endpoints
 }
 ```
+
+Note: In the current codebase, controller request bodies are validated with Bean Validation (@Valid) and DTO constraints (e.g., @Email, @NotBlank, @NotNull, @Min). See services/user-service/src/main/java/com/lite/ecotrack/user/api/UserController.java and related DTOs, as well as services/tracking-service/.../CreateActivityRequest.java.
 
 Messaging adapters:
 - Producer (tracking-service):

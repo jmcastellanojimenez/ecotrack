@@ -1,3 +1,9 @@
 package com.lite.ecotrack.user.api.dto;
 
-public record CreateUserRequest(String email, String name) {}
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+
+public record CreateUserRequest(
+        @Email @NotBlank String email,
+        @NotBlank String name
+) {}

@@ -12,6 +12,7 @@ import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.web.bind.annotation.*;
 import io.micrometer.core.instrument.Counter;
 import io.micrometer.core.instrument.MeterRegistry;
+import jakarta.validation.Valid;
 
 import java.util.List;
 import java.util.Map;
@@ -41,7 +42,7 @@ public class TrackingController {
 
     @PostMapping
     @Operation(summary = "Ingest activity", description = "Accepts an activity, stores it, and publishes Kafka event")
-    public ResponseEntity<ActivityDto> ingest(@RequestBody CreateActivityRequest request) {
+    public ResponseEntity<ActivityDto> ingest(@RequestBody @Valid CreateActivityRequest request) {
         Activity a = new Activity();
         a.setUserId(request.userId());
         a.setActivityType(request.activityType());

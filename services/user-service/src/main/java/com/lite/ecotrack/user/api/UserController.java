@@ -10,6 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import io.micrometer.core.instrument.Counter;
 import io.micrometer.core.instrument.MeterRegistry;
+import jakarta.validation.Valid;
 
 import java.security.Principal;
 import java.util.Map;
@@ -40,7 +41,7 @@ public class UserController {
 
     @PostMapping("/register")
     @Operation(summary = "Register user", description = "Registers a user in PostgreSQL")
-    public ResponseEntity<UserDto> register(@RequestBody CreateUserRequest request) {
+    public ResponseEntity<UserDto> register(@RequestBody @Valid CreateUserRequest request) {
         User user = new User();
         user.setEmail(request.email());
         user.setName(request.name());

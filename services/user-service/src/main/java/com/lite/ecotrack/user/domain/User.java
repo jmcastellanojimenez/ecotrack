@@ -30,4 +30,20 @@ public class User {
 
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
+
+    // Domain behavior
+    public boolean isActive() {
+        return this.email != null && !this.email.isBlank() && this.name != null && !this.name.isBlank();
+    }
+
+    public void updateProfile(String name, String email) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Name must not be blank");
+        }
+        if (email == null || email.isBlank() || !email.matches("^[^@\n\r]+@[^@\n\r]+\\.[^@\n\r]+$")) {
+            throw new IllegalArgumentException("Email must be a valid address");
+        }
+        this.name = name;
+        this.email = email;
+    }
 }
